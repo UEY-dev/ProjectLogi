@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Warehouses</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+body{margin:0}
+.nav a:hover{background:#DCE5F0}
+button{font-family:inherit}
+</style>
+
+<style>html,body{margin:0;width:1440px}</style>
+<script src="lib/add-modal.js"></script>
+</head>
+<body>
+
+<div style="box-sizing: border-box; display: flex; flex-wrap: nowrap; background: #EEF2F8; color: #111827; font-family: Inter, system-ui, sans-serif; width: 1440px; min-height: 700px">
+<nav aria-label="Main menu" class="nav" style="flex: none; width: 76px; box-sizing: border-box; padding: 28px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<a aria-label="Dashboard" href="Dashboard.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect></svg></a>
+<a aria-current="page" aria-label="Warehouses" href="Warehouses.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #1D2A41; color: #FFFFFF; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></a>
+<a aria-label="Logistics and map" href="Logistics.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg></a>
+<a aria-label="Products" href="Products.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg></a>
+<a aria-label="Vehicles and fleet" href="Vehicles.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg></a>
+<a aria-label="Finance and wealth" href="Finance.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path><path d="M10 9H8"></path></svg></a>
+<a aria-label="Settings" href="Settings.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></a>
+</nav>
+<main style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 28px 36px 36px 12px; display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 16px">
+<div>
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">Warehouses</h1>
+<p style="margin: 4px 0 0; font-size: 14px; color: #5A6478">6 warehouses · 48,200 units total capacity</p>
+</div>
+<div style="display: flex; flex-wrap: nowrap; align-items: center; gap: 12px">
+<button style="height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: #1D2A41; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px" type="button" onclick="openAddModal('warehouse')"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" viewbox="0 0 24 24" width="16"><path d="M12 5v14M5 12h14"></path></svg>New Warehouse</button>
+<div style="height: 44px; padding: 0 16px; border-radius: 12px; background: #DCE5F0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>Wealth: $1,450,000</div>
+</div>
+</header>
+<section aria-label="Warehouse list" style="display: flex; gap: 16px; flex-direction: column">
+
+
+
+
+
+
+<div style="display: flex; align-items: stretch; gap: 16px"><article style="background: #FFFFFF; border: 1px solid #E4EAF3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 18px; flex: 1 1 0; min-width: 0">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #CFEDEC; color: #1D2A41; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></div>
+<div style="flex: 1; min-width: 0"><h2 style="margin: 0; font-size: 18px; font-weight: 600">İstanbul</h2><p style="margin: 2px 0 0; font-size: 13px; color: #5A6478">Tuzla, Türkiye · WH-01</p></div>
+<button aria-label="Warehouse actions" style="width: 40px; height: 32px; border: 0; border-radius: 10px; background: #DCE5F0; color: #1D2A41; font-size: 16px; font-weight: 700; cursor: pointer" type="button">…</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="font-size: 14px; color: #5A6478"><strong style="color: #111827; font-weight: 600">9,840</strong> / 12,000 units</span><span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #1D2A41; background: #DCE5F0">82% Full</span></div>
+<div style="height: 10px; border-radius: 999px; background: #E4EAF3; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: 82%; background: #1D2A41"></div></div>
+</div>
+</article><article style="background: #FFFFFF; border: 1px solid #E4EAF3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 18px; flex: 1 1 0; min-width: 0">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #CFEDEC; color: #1D2A41; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></div>
+<div style="flex: 1; min-width: 0"><h2 style="margin: 0; font-size: 18px; font-weight: 600">Berlin</h2><p style="margin: 2px 0 0; font-size: 13px; color: #5A6478">Brandenburg, Germany · WH-02</p></div>
+<button aria-label="Warehouse actions" style="width: 40px; height: 32px; border: 0; border-radius: 10px; background: #DCE5F0; color: #1D2A41; font-size: 16px; font-weight: 700; cursor: pointer" type="button">…</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="font-size: 14px; color: #5A6478"><strong style="color: #111827; font-weight: 600">5,440</strong> / 8,500 units</span><span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #1D2A41; background: #DCE5F0">64% Full</span></div>
+<div style="height: 10px; border-radius: 999px; background: #E4EAF3; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: 64%; background: #1D2A41"></div></div>
+</div>
+</article><article style="background: #FFFFFF; border: 1px solid #E4EAF3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 18px; flex: 1 1 0; min-width: 0">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #CFEDEC; color: #1D2A41; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></div>
+<div style="flex: 1; min-width: 0"><h2 style="margin: 0; font-size: 18px; font-weight: 600">Warsaw</h2><p style="margin: 2px 0 0; font-size: 13px; color: #5A6478">Mazovia, Poland · WH-03</p></div>
+<button aria-label="Warehouse actions" style="width: 40px; height: 32px; border: 0; border-radius: 10px; background: #DCE5F0; color: #1D2A41; font-size: 16px; font-weight: 700; cursor: pointer" type="button">…</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="font-size: 14px; color: #5A6478"><strong style="color: #111827; font-weight: 600">5,460</strong> / 6,000 units</span><span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #1D2A41; background: #FF8A4B">91% Full</span></div>
+<div style="height: 10px; border-radius: 999px; background: #E4EAF3; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: 91%; background: #FF8A4B"></div></div>
+</div>
+</article></div><div style="display: flex; align-items: stretch; gap: 16px"><article style="background: #FFFFFF; border: 1px solid #E4EAF3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 18px; flex: 1 1 0; min-width: 0">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #CFEDEC; color: #1D2A41; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></div>
+<div style="flex: 1; min-width: 0"><h2 style="margin: 0; font-size: 18px; font-weight: 600">Rotterdam</h2><p style="margin: 2px 0 0; font-size: 13px; color: #5A6478">Port of Rotterdam, Netherlands · WH-04</p></div>
+<button aria-label="Warehouse actions" style="width: 40px; height: 32px; border: 0; border-radius: 10px; background: #DCE5F0; color: #1D2A41; font-size: 16px; font-weight: 700; cursor: pointer" type="button">…</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="font-size: 14px; color: #5A6478"><strong style="color: #111827; font-weight: 600">4,700</strong> / 10,000 units</span><span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #1D2A41; background: #DCE5F0">47% Full</span></div>
+<div style="height: 10px; border-radius: 999px; background: #E4EAF3; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: 47%; background: #1D2A41"></div></div>
+</div>
+</article><article style="background: #FFFFFF; border: 1px solid #E4EAF3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 18px; flex: 1 1 0; min-width: 0">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #CFEDEC; color: #1D2A41; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></div>
+<div style="flex: 1; min-width: 0"><h2 style="margin: 0; font-size: 18px; font-weight: 600">Milan</h2><p style="margin: 2px 0 0; font-size: 13px; color: #5A6478">Lombardy, Italy · WH-05</p></div>
+<button aria-label="Warehouse actions" style="width: 40px; height: 32px; border: 0; border-radius: 10px; background: #DCE5F0; color: #1D2A41; font-size: 16px; font-weight: 700; cursor: pointer" type="button">…</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="font-size: 14px; color: #5A6478"><strong style="color: #111827; font-weight: 600">5,256</strong> / 7,200 units</span><span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #1D2A41; background: #DCE5F0">73% Full</span></div>
+<div style="height: 10px; border-radius: 999px; background: #E4EAF3; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: 73%; background: #1D2A41"></div></div>
+</div>
+</article><article style="background: #FFFFFF; border: 1px solid #E4EAF3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 18px; flex: 1 1 0; min-width: 0">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #CFEDEC; color: #1D2A41; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></div>
+<div style="flex: 1; min-width: 0"><h2 style="margin: 0; font-size: 18px; font-weight: 600">Athens</h2><p style="margin: 2px 0 0; font-size: 13px; color: #5A6478">Attica, Greece · WH-06</p></div>
+<button aria-label="Warehouse actions" style="width: 40px; height: 32px; border: 0; border-radius: 10px; background: #DCE5F0; color: #1D2A41; font-size: 16px; font-weight: 700; cursor: pointer" type="button">…</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="font-size: 14px; color: #5A6478"><strong style="color: #111827; font-weight: 600">1,575</strong> / 4,500 units</span><span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #1D2A41; background: #DCE5F0">35% Full</span></div>
+<div style="height: 10px; border-radius: 999px; background: #E4EAF3; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: 35%; background: #1D2A41"></div></div>
+</div>
+</article></div></section>
+</main>
+</div>
+
+</body>
+</html>

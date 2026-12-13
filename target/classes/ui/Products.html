@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Products</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+body{margin:0}
+.nav a:hover{background:#DCE5F0}
+button,input,select{font-family:inherit}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th,.t td{padding:13px 14px;border-bottom:1px solid #E4EAF3;text-align:left}
+.t th{font-size:13px;font-weight:500;color:#5A6478}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.t tbody th{font-size:14px;color:#111827}
+</style>
+
+<style>html,body{margin:0;width:1440px}</style>
+<script src="lib/add-modal.js"></script>
+</head>
+<body>
+
+<div style="box-sizing: border-box; display: flex; flex-wrap: nowrap; background: #EEF2F8; color: #111827; font-family: Inter, system-ui, sans-serif; width: 1440px; min-height: 860px">
+<nav aria-label="Main menu" class="nav" style="flex: none; width: 76px; box-sizing: border-box; padding: 28px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<a aria-label="Dashboard" href="Dashboard.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect></svg></a>
+<a aria-label="Warehouses" href="Warehouses.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></a>
+<a aria-label="Logistics and map" href="Logistics.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg></a>
+<a aria-current="page" aria-label="Products" href="Products.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #1D2A41; color: #FFFFFF; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg></a>
+<a aria-label="Vehicles and fleet" href="Vehicles.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg></a>
+<a aria-label="Finance and wealth" href="Finance.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path><path d="M10 9H8"></path></svg></a>
+<a aria-label="Settings" href="Settings.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></a>
+</nav>
+<main style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 28px 36px 36px 12px; display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 16px">
+<div>
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">Products</h1>
+<p style="margin: 4px 0 0; font-size: 14px; color: #5A6478">33 products across 6 warehouses</p>
+</div>
+<div style="display: flex; flex-wrap: nowrap; align-items: center; gap: 12px">
+<button style="height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: #1D2A41; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px" type="button" onclick="openAddModal('product')"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" viewbox="0 0 24 24" width="16"><path d="M12 5v14M5 12h14"></path></svg>New Product</button>
+<div style="height: 44px; padding: 0 16px; border-radius: 12px; background: #DCE5F0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>Wealth: $1,450,000</div>
+</div>
+</header>
+<section aria-label="Product list" style="background: #FFFFFF; border: 1px solid #E4EAF3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div aria-label="Stock filter" role="group" style="display: flex; flex-wrap: nowrap; gap: 8px">
+<button aria-pressed="true" style="height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: #1D2A41; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer" type="button">All · 33</button>
+<button aria-pressed="false" style="height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: #DCE5F0; color: #1D2A41; font-size: 14px; font-weight: 500; cursor: pointer" type="button">In Stock · 10</button>
+<button aria-pressed="false" style="height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: #DCE5F0; color: #1D2A41; font-size: 14px; font-weight: 500; cursor: pointer" type="button">Low Stock · 16</button>
+<button aria-pressed="false" style="height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: #DCE5F0; color: #1D2A41; font-size: 14px; font-weight: 500; cursor: pointer" type="button">Out of Stock · 7</button>
+</div>
+<div style="display: flex; flex-wrap: nowrap; align-items: center; gap: 10px">
+<label style="flex: 1 1 220px; max-width: 340px; height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; background: #DCE5F0; display: flex; align-items: center; gap: 10px; color: #3F4A5E"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input aria-label="Search products" placeholder="Search" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 14px; color: #111827" type="search"/></label>
+<select aria-label="Category" style="height: 40px; padding: 0 12px; border: 0; border-radius: 12px; background: #DCE5F0; font-size: 14px; color: #1D2A41"><option>Category</option><option>Cameras</option><option>Wearables</option><option>Audio</option></select>
+<select aria-label="Supplier" style="height: 40px; padding: 0 12px; border: 0; border-radius: 12px; background: #DCE5F0; font-size: 14px; color: #1D2A41"><option>Supplier</option><option>Northwind</option><option>Orbit Co.</option></select>
+<select aria-label="Storage" style="height: 40px; padding: 0 12px; border: 0; border-radius: 12px; background: #DCE5F0; font-size: 14px; color: #1D2A41"><option>Storage</option><option>Junt</option><option>Theta</option><option>Sigma</option><option>Orion</option></select>
+<button aria-label="More filters" style="width: 40px; height: 40px; border: 0; border-radius: 12px; background: #DCE5F0; color: #1D2A41; cursor: pointer; display: flex; align-items: center; justify-content: center" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path></svg></button>
+<button aria-label="Export list" style="width: 40px; height: 40px; border: 0; border-radius: 12px; background: #DCE5F0; color: #1D2A41; cursor: pointer; display: flex; align-items: center; justify-content: center" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg></button>
+<span style="padding: 0 12px; height: 40px; border-radius: 12px; background: #DCE5F0; color: #1D2A41; font-size: 14px; display: flex; align-items: center">0 selected</span>
+</div>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 820px">
+<thead>
+<tr>
+<th scope="col" style="width: 4%"><input aria-label="Select all products" type="checkbox"/></th>
+<th scope="col" style="width: 22%">Product</th>
+<th scope="col" style="width: 12%">Warehouse</th>
+<th scope="col" style="width: 12%; text-align: right">Unit Cost</th>
+<th scope="col" style="width: 18%">Stock Quantity</th>
+<th scope="col" style="width: 10%; text-align: right">Weight (kg)</th>
+<th scope="col" style="width: 14%; text-align: right">Total Value</th>
+<th scope="col" style="width: 8%; text-align: center">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><input aria-label="Select 360 Camera" type="checkbox"/></td>
+<th scope="row" style="font-weight: 500">360 Camera</th>
+<td>Junt</td>
+<td style="text-align: right">$570.00</td>
+<td>12</td>
+<td style="text-align: right">1.20</td>
+<td style="text-align: right">$6,840.00</td>
+<td style="text-align: center"><button aria-label="Actions for 360 Camera" style="width: 40px; height: 32px; border: 0; border-radius: 10px; background: #DCE5F0; color: #1D2A41; font-weight: 700; cursor: pointer" type="button">…</button></td>
+</tr>
+<tr>
+<td><input aria-label="Select Close-up VR" type="checkbox"/></td>
+<th scope="row" style="font-weight: 500">Close-up VR</th>
+<td>Theta</td>
+<td style="text-align: right">$375.00</td>
+<td>16</td>
+<td style="text-align: right">0.90</td>
+<td style="text-align: right">$6,000.00</td>
+<td style="text-align: center"><button aria-label="Actions for Close-up VR" style="width: 40px; height: 32px; border: 0; border-radius: 10px; background: #DCE5F0; color: #1D2A41; font-weight: 700; cursor: pointer" type="button">…</button></td>
+</tr>
+<tr>
+<td><input aria-label="Select Drone Mini X" type="checkbox"/></td>
+<th scope="row" style="font-weight: 500">Drone Mini X</th>
+<td>Sigma</td>
+<td style="text-align: right">$820.00</td>
+<td><span style="display: inline-flex; align-items: center; gap: 10px">8<span style="padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #FF8A4B; color: #1D2A41">Low Stock</span></span></td>
+<td style="text-align: right">0.25</td>
+<td style="text-align: right">$6,560.00</td>
+<td style="text-align: center"><button aria-label="Actions for Drone Mini X" style="width: 40px; height: 32px; border: 0; border-radius: 10px; background: #DCE5F0; color: #1D2A41; font-weight: 700; cursor: pointer" type="button">…</button></td>
+</tr>
+<tr>
+<td><input aria-label="Select Smart Watch S2" type="checkbox"/></td>
+<th scope="row" style="font-weight: 500">Smart Watch S2</th>
+<td>Junt</td>
+<td style="text-align: right">$240.00</td>
+<td>45</td>
+<td style="text-align: right">0.08</td>
+<td style="text-align: right">$10,800.00</td>
+<td style="text-align: center"><button aria-label="Actions for Smart Watch S2" style="width: 40px; height: 32px; border: 0; border-radius: 10px; background: #DCE5F0; color: #1D2A41; font-weight: 700; cursor: pointer" type="button">…</button></td>
+</tr>
+<tr>
+<td><input aria-label="Select Wireless Earbuds" type="checkbox"/></td>
+<th scope="row" style="font-weight: 500">Wireless Earbuds</th>
+<td>Theta</td>
+<td style="text-align: right">$95.00</td>
+<td>120</td>
+<td style="text-align: right">0.05</td>
+<td style="text-align: right">$11,400.00</td>
+<td style="text-align: center"><button aria-label="Actions for Wireless Earbuds" style="width: 40px; height: 32px; border: 0; border-radius: 10px; background: #DCE5F0; color: #1D2A41; font-weight: 700; cursor: pointer" type="button">…</button></td>
+</tr>
+<tr>
+<td><input aria-label="Select Gimbal Pro" type="checkbox"/></td>
+<th scope="row" style="font-weight: 500">Gimbal Pro</th>
+<td>Sigma</td>
+<td style="text-align: right">$199.00</td>
+<td><span style="display: inline-flex; align-items: center; gap: 10px">5<span style="padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #FF8A4B; color: #1D2A41">Low Stock</span></span></td>
+<td style="text-align: right">0.70</td>
+<td style="text-align: right">$995.00</td>
+<td style="text-align: center"><button aria-label="Actions for Gimbal Pro" style="width: 40px; height: 32px; border: 0; border-radius: 10px; background: #DCE5F0; color: #1D2A41; font-weight: 700; cursor: pointer" type="button">…</button></td>
+</tr>
+<tr>
+<td><input aria-label="Select Action Cam 4K" type="checkbox"/></td>
+<th scope="row" style="font-weight: 500">Action Cam 4K</th>
+<td>Orion</td>
+<td style="text-align: right">$310.00</td>
+<td><span style="display: inline-flex; align-items: center; gap: 10px">0<span style="padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #1D2A41; color: #FFFFFF">Out of Stock</span></span></td>
+<td style="text-align: right">0.15</td>
+<td style="text-align: right">$0.00</td>
+<td style="text-align: center"><button aria-label="Actions for Action Cam 4K" style="width: 40px; height: 32px; border: 0; border-radius: 10px; background: #DCE5F0; color: #1D2A41; font-weight: 700; cursor: pointer" type="button">…</button></td>
+</tr>
+<tr>
+<td><input aria-label="Select Mechanical Keyboard" type="checkbox"/></td>
+<th scope="row" style="font-weight: 500">Mechanical Keyboard</th>
+<td>Orion</td>
+<td style="text-align: right">$130.00</td>
+<td>32</td>
+<td style="text-align: right">0.95</td>
+<td style="text-align: right">$4,160.00</td>
+<td style="text-align: center"><button aria-label="Actions for Mechanical Keyboard" style="width: 40px; height: 32px; border: 0; border-radius: 10px; background: #DCE5F0; color: #1D2A41; font-weight: 700; cursor: pointer" type="button">…</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; color: #5A6478">
+<span>Showing 1–8 of 33</span>
+<div style="display: flex; gap: 8px">
+<button style="height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: #DCE5F0; color: #1D2A41; font-size: 14px; font-weight: 500; cursor: pointer" type="button">Previous</button>
+<button style="height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: #DCE5F0; color: #1D2A41; font-size: 14px; font-weight: 500; cursor: pointer" type="button">Next</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+
+</body>
+</html>

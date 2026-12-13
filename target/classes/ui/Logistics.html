@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Logistics and Map</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="lib/leaflet/leaflet.css" />
+<script src="lib/leaflet/leaflet.js"></script>
+<script src="lib/world.js"></script>
+<style>
+  .city-label {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0F172A;
+    text-shadow: 0 0 4px #FFFFFF, 0 0 4px #FFFFFF;
+  }
+  .city-label::before { display: none; }
+  .distance-badge {
+    background: #1E293B;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+  }
+  .distance-badge::before { display: none; }
+  .leaflet-container { background: #F3F6FB; font-family: Inter, Arial, sans-serif; }
+  #map-error { position:absolute; left:12px; top:12px; right:12px; z-index:2000; background:#FEE2E2; color:#991B1B; font:12px Arial; padding:8px 10px; border-radius:8px; display:none; }
+</style>
+
+<style>
+body{margin:0}
+.nav a:hover{background:#DCE5F0}
+button,input,select{font-family:inherit}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th,.t td{padding:13px 14px;border-bottom:1px solid #E4EAF3;text-align:left}
+.t th{font-size:13px;font-weight:500;color:#5A6478}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.t tbody th{font-size:14px;color:#111827}
+</style>
+
+<style>html,body{margin:0;width:1440px}</style>
+</head>
+<body>
+
+<div style="box-sizing: border-box; display: flex; flex-wrap: nowrap; background: #EEF2F8; color: #111827; font-family: Inter, system-ui, sans-serif; width: 1440px; min-height: 1080px">
+<nav aria-label="Main menu" class="nav" style="flex: none; width: 76px; box-sizing: border-box; padding: 28px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<a aria-label="Dashboard" href="Dashboard.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect></svg></a>
+<a aria-label="Warehouses" href="Warehouses.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></a>
+<a aria-current="page" aria-label="Logistics and map" href="Logistics.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #1D2A41; color: #FFFFFF; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg></a>
+<a aria-label="Products" href="Products.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg></a>
+<a aria-label="Vehicles and fleet" href="Vehicles.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg></a>
+<a aria-label="Finance and wealth" href="Finance.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path><path d="M10 9H8"></path></svg></a>
+<a aria-label="Settings" href="Settings.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></a>
+</nav>
+<main style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 28px 36px 36px 12px; display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 16px">
+<div>
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">Logistics</h1>
+<p style="margin: 4px 0 0; font-size: 14px; color: #5A6478">4 active routes · 49 shipments in total</p>
+</div>
+<div style="height: 44px; padding: 0 16px; border-radius: 12px; background: #DCE5F0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>Wealth: $1,450,000</div>
+</header>
+<div style="display: flex; flex-wrap: nowrap; gap: 16px; align-items: stretch">
+<section aria-label="Route map" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E4EAF3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 10px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 600">Live routes</h2>
+<div style="display: flex; flex-wrap: nowrap; align-items: center; gap: 16px; font-size: 13px; color: #5A6478">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 4px; border-radius: 2px; background: #FF8A4B"></span>Selected: İstanbul → Berlin</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 0; border-top: 3px dashed #1D2A41"></span>Other active routes</span>
+</div>
+</div>
+<div style="position: relative; flex: 1; min-height: 420px; border-radius: 12px; background: #F3F6FB; overflow: hidden; isolation: isolate">
+  <div id="live-routes-map" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0"></div>
+
+<div id="map-error"></div>
+<script>
+(function () {
+  function showError(msg) {
+    var e = document.getElementById('map-error');
+    if (e) { e.style.display = 'block'; e.textContent = 'Harita hatasi: ' + msg; }
+  }
+  window.onerror = function (m, u, l) { showError(m + ' (satir ' + l + ')'); };
+  if (typeof L === 'undefined') { showError('Leaflet could not load (lib/leaflet/leaflet.js could not find)'); return; }
+  if (typeof WORLD_GEOJSON === 'undefined') { showError('lib/world.js could not find'); return; }
+
+  var map = L.map('live-routes-map', {
+    center: [46.5, 16.5], zoom: 4, minZoom: 2, maxZoom: 8,
+    zoomControl: true, attributionControl: false, zoomSnap: 0.25,
+    maxBounds: [[-60, -180], [85, 180]], maxBoundsViscosity: 1.0
+  });
+
+  L.geoJSON(WORLD_GEOJSON, {
+    style: function (f) {
+      var n = f.properties.name, fill = '#DDE2E0';
+      if (n === 'Turkey') fill = '#3A5BC7';
+      if (n === 'Germany') fill = '#FB8447';
+      return { fillColor: fill, fillOpacity: 1, color: '#2B3340', weight: 0.6 };
+    }
+  }).addTo(map);
+
+  var cities = {
+    istanbul:  [41.0082, 28.9784],
+    berlin:    [52.5200, 13.4050],
+    rotterdam: [51.9244, 4.4777],
+    warsaw:    [52.2297, 21.0122],
+    rome:      [41.9028, 12.4964]
+  };
+
+  function getCurvedPoints(start, end, bend) {
+    var latlngs = [], i, t;
+    var midLat = (start[0] + end[0]) / 2 + (end[1] - start[1]) * bend;
+    var midLng = (start[1] + end[1]) / 2 - (end[0] - start[0]) * bend;
+    for (i = 0; i <= 50; i++) {
+      t = i / 50;
+      latlngs.push([
+        (1 - t) * (1 - t) * start[0] + 2 * (1 - t) * t * midLat + t * t * end[0],
+        (1 - t) * (1 - t) * start[1] + 2 * (1 - t) * t * midLng + t * t * end[1]
+      ]);
+    }
+    return latlngs;
+  }
+
+  L.polyline(getCurvedPoints(cities.rotterdam, cities.istanbul, -0.25), { color: '#1E293B', weight: 2.5, dashArray: '6, 6' }).addTo(map);
+  L.polyline(getCurvedPoints(cities.warsaw, cities.rome, -0.22), { color: '#1E293B', weight: 2.5, dashArray: '6, 6' }).addTo(map);
+
+  var activeCurve = getCurvedPoints(cities.istanbul, cities.berlin, 0.18);
+  L.polyline(activeCurve, { color: '#FB8447', weight: 3.5 }).addTo(map);
+
+  L.tooltip({ permanent: true, direction: 'right', offset: [8, 0], className: 'distance-badge' })
+    .setLatLng(activeCurve[25]).setContent('2,170 km · 24 h').addTo(map);
+
+  function addCity(coords, name, isSelected, direction, offset) {
+    L.circleMarker(coords, {
+      radius: isSelected ? 7.5 : 6,
+      fillColor: isSelected ? '#FB8447' : '#1E293B',
+      color: '#FFFFFF', weight: 2.5, fillOpacity: 1
+    }).addTo(map).bindTooltip(name, { permanent: true, direction: direction, offset: offset, className: 'city-label' });
+  }
+  addCity(cities.rotterdam, 'Rotterdam', false, 'top', [0, -8]);
+  addCity(cities.berlin,    'Berlin',    true,  'top', [0, -10]);
+  addCity(cities.warsaw,    'Warsaw',    false, 'right', [8, 0]);
+  addCity(cities.rome,      'Rome',      false, 'left', [-8, 0]);
+  addCity(cities.istanbul,  'İstanbul',  true,  'bottom', [12, 8]);
+
+  var pts = [cities.istanbul, cities.berlin, cities.rotterdam, cities.warsaw, cities.rome];
+  function fitCities() {
+    map.invalidateSize();
+    map.fitBounds(pts, { padding: [70, 70], maxZoom: 5, animate: false });
+  }
+  fitCities();
+  window.addEventListener('load', fitCities);
+  setTimeout(fitCities, 300);
+  if (window.ResizeObserver) { new ResizeObserver(fitCities).observe(document.getElementById('live-routes-map')); }
+})();
+</script>
+</div>
+</section>
+<section aria-label="New shipment" style="flex: 1 1 340px; min-width: 0; max-width: 100%; background: #FFFFFF; border: 1px solid #E4EAF3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 600">New Shipment</h2>
+<form style="display: flex; flex-direction: column; gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5A6478">Origin
+<select style="height: 44px; padding: 0 12px; border: 1px solid #E4EAF3; border-radius: 12px; background: #EEF2F8; font-size: 14px; color: #111827"><option>İstanbul</option><option>Berlin</option><option>Warsaw</option><option>Rotterdam</option><option>Milan</option><option>Athens</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5A6478">Destination
+<select style="height: 44px; padding: 0 12px; border: 1px solid #E4EAF3; border-radius: 12px; background: #EEF2F8; font-size: 14px; color: #111827"><option>Berlin</option><option>İstanbul</option><option>Warsaw</option><option>Rotterdam</option><option>Milan</option><option>Athens</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5A6478">Total weight (kg)
+<input style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #E4EAF3; border-radius: 12px; background: #EEF2F8; font-size: 14px; color: #111827" type="number" value="12500"/></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5A6478">Vehicle
+<select style="height: 44px; padding: 0 12px; border: 1px solid #E4EAF3; border-radius: 12px; background: #EEF2F8; font-size: 14px; color: #111827"><option>TR-34-LOG · Truck · 24 t</option><option>DE-B-4471 · Truck · 26 t</option><option>MS Aegean · Ship · 7,200 t</option><option>TK-CRG-102 · Cargo plane · 45 t</option></select></label>
+<div style="display: flex; gap: 12px">
+</div>
+<button style="height: 46px; border: 0; border-radius: 12px; background: #1D2A41; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer" type="button">Create Shipment</button>
+</form>
+</section>
+</div>
+<section aria-label="Active routes" style="background: #FFFFFF; border: 1px solid #E4EAF3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px; overflow-x: auto">
+<h2 style="margin: 0 0 4px; font-size: 17px; font-weight: 600">Active routes</h2>
+<table class="t" style="min-width: 680px">
+<thead>
+<tr>
+<th scope="col" style="width: 12%">Shipment</th>
+<th scope="col" style="width: 28%">Route</th>
+<th scope="col" style="width: 18%">Vehicle</th>
+<th scope="col" style="width: 12%">Distance</th>
+<th scope="col" style="width: 15%">Est. arrival</th>
+<th scope="col" style="width: 15%">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="font-weight: 600">SH-1042</th>
+<td>İstanbul → Berlin</td>
+<td>TR-34-LOG</td>
+<td>2,170 km</td>
+<td>14 Dec 2026</td>
+<td><span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #DCE5F0; color: #1D2A41">In Transit</span></td>
+</tr>
+<tr>
+<th scope="row" style="font-weight: 600">SH-1043</th>
+<td>Warsaw → Rome</td>
+<td>PL-W-2290</td>
+<td>1,640 km</td>
+<td>15 Dec 2026</td>
+<td><span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #DCE5F0; color: #1D2A41">In Transit</span></td>
+</tr>
+<tr>
+<th scope="row" style="font-weight: 600">SH-1044</th>
+<td>İstanbul → Rotterdam</td>
+<td>MS Bosphorus</td>
+<td>5,800 km</td>
+<td>21 Dec 2026</td>
+<td><span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #DCE5F0; color: #1D2A41">In Transit</span></td>
+</tr>
+<tr>
+<th scope="row" style="font-weight: 600">SH-1045</th>
+<td>Berlin → Warsaw</td>
+<td>Unassigned</td>
+<td>575 km</td>
+<td>—</td>
+<td><span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #FF8A4B; color: #1D2A41">Preparing</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+</main>
+</div>
+
+</body>
+</html>
