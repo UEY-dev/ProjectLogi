@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project Logi - Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="lib/leaflet/leaflet.css" />
+<script src="lib/leaflet/leaflet.js"></script>
+<script src="lib/world.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #F1F5F9;
+    color: #0F172A;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  .layout {
+    display: flex;
+    width: 1440px;
+    min-height: 1024px;
+    background: #F1F5F9;
+  }
+
+  .sidebar {
+    width: 76px;
+    flex-shrink: 0;
+    padding: 28px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-item {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #111827;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .nav-item:hover { background: #E2E8F0; }
+  .nav-item.active {
+    background: #1D2A41;
+    color: #FFFFFF;
+  }
+
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: 28px 36px 36px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .wealth-badge {
+    height: 46px;
+    padding: 0 18px;
+    border-radius: 14px;
+    background: #E2E8F0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #0F172A;
+  }
+
+  .top-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 414px;
+    grid-template-rows: 295px auto;
+    gap: 18px;
+  }
+
+  .card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 24px 28px;
+    border: 1px solid #E2E8F0;
+  }
+
+  .card-shipments {
+    background: #1E293B;
+    border: none;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+  }
+  .bars-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    height: 210px;
+    padding: 0 8px;
+  }
+  .bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .bar-label {
+    font-size: 11px;
+    line-height: 1.3;
+    color: #E2E8F0;
+  }
+  .bar-label strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #FFFFFF;
+  }
+  .bar-fill {
+    width: 54px;
+    background: #D1EEF0;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .card-stock {
+    background: #FB8447;
+    border: none;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+  .card-stock .bar-fill { background: #FFFFFF; }
+  .card-stock .bar-label { color: #FFF7ED; }
+
+  .card-logistics {
+    grid-column: 1 / 3;
+    height: 345px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .map-container {
+    flex: 1;
+    position: relative;
+    margin-top: 6px;
+    border-radius: 12px;
+    background: #F3F6FB;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  #dash-map { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+  .leaflet-container { background: #F3F6FB; font-family: Inter, Arial, sans-serif; }
+  .city-label { background: transparent; border: none; box-shadow: none; font-family: Inter, Arial, sans-serif; font-size: 12px; font-weight: 600; color: #0F172A; text-shadow: 0 0 4px #FFF, 0 0 4px #FFF; }
+  .city-label::before { display: none; }
+  #map-error { position:absolute; left:12px; top:12px; right:12px; z-index:2000; background:#FEE2E2; color:#991B1B; font:12px Arial; padding:8px 10px; border-radius:8px; display:none; }
+
+  .right-col {
+    grid-column: 3 / 4;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .card-detail {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .detail-box {
+    flex: 1;
+    background: #F1F5F9;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .route-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0 14px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  .route-text {
+    font-size: 20px;
+    font-weight: 500;
+    color: #0F172A;
+  }
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #E2E8F0;
+    font-size: 15px;
+  }
+  .detail-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .detail-key { color: #334155; }
+  .detail-val { font-weight: 500; color: #0F172A; }
+
+  .activity-btn {
+    height: 82px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    text-decoration: none;
+    color: #0F172A;
+    transition: background 0.15s;
+  }
+  .activity-btn:hover { background: #F8FAFC; }
+  .activity-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 20px;
+    font-weight: 500;
+  }
+  .activity-icon-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: #E2E8F0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-products {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .products-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .search-input {
+    width: 240px;
+    height: 40px;
+    background: #E2E8F0;
+    border-radius: 12px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748B;
+    font-size: 14px;
+  }
+  .filter-pill {
+    height: 40px;
+    padding: 0 14px;
+    background: #E2E8F0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #475569;
+    cursor: pointer;
+  }
+  .icon-pill {
+    width: 42px;
+    height: 40px;
+    background: #E2E8F0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 500;
+    color: #475569;
+    cursor: pointer;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  th {
+    text-align: left;
+    font-weight: 500;
+    color: #64748B;
+    padding: 12px 10px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  td {
+    padding: 14px 10px;
+    border-bottom: 1px solid #F1F5F9;
+    color: #0F172A;
+  }
+  tr:last-child td { border-bottom: none; }
+  .chk {
+    width: 17px;
+    height: 17px;
+    border: 1.5px solid #475569;
+    border-radius: 4px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 10px;
+  }
+  .action-dots {
+    width: 38px;
+    height: 32px;
+    background: #E2E8F0;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Main menu">
+    <a class="nav-item active" href="Dashboard.html" title="Dashboard">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+    </a>
+    <a class="nav-item" href="Warehouses.html" title="Warehouses">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+    </a>
+    <a class="nav-item" href="Logistics.html" title="Logistics">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+    </a>
+    <a class="nav-item" href="Products.html" title="Products">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    </a>
+    <a class="nav-item" href="Vehicles.html" title="Vehicles">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+    </a>
+    <a class="nav-item" href="Finance.html" title="Finance">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+    </a>
+    <a class="nav-item" href="Settings.html" title="Settings">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </a>
+  </nav>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="wealth-badge">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+        <span>Wealth: $1,450,000</span>
+      </div>
+    </div>
+
+    <div class="top-grid">
+      <section class="card card-shipments">
+        <h2 class="card-title">Shipments</h2>
+        <div class="bars-row">
+          <div class="bar-col">
+            <div class="bar-label"><strong>5</strong>Preparing</div>
+            <div class="bar-fill" style="height: 51px;"></div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-label"><strong>13</strong>In Transit</div>
+            <div class="bar-fill" style="height: 107px;"></div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-label"><strong>21</strong>In progress</div>
+            <div class="bar-fill" style="height: 157px;"></div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-label"><strong>10</strong>Delivered</div>
+            <div class="bar-fill" style="height: 91px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-stock">
+        <h2 class="card-title">Stock</h2>
+        <div class="bars-row">
+          <div class="bar-col">
+            <div class="bar-label"><strong>10</strong>In Stock</div>
+            <div class="bar-fill" style="height: 89px;"></div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-label"><strong>16</strong>Low Stock</div>
+            <div class="bar-fill" style="height: 138px;"></div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-label"><strong>7</strong>Out of Stock</div>
+            <div class="bar-fill" style="height: 72px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-logistics">
+        <h2 class="card-title">Logistics</h2>
+        <div class="map-container">
+          <div id="dash-map"></div>
+          <div id="map-error"></div>
+          <script>
+          (function () {
+            function showError(msg) { var e = document.getElementById('map-error'); if (e) { e.style.display = 'block'; e.textContent = 'Map Error: ' + msg; } }
+            if (typeof L === 'undefined') { showError('Leaflet could not load (lib/leaflet/leaflet.js)'); return; }
+            if (typeof WORLD_GEOJSON === 'undefined') { showError('lib/world.js yuklenemedi'); return; }
+            var map = L.map('dash-map', { center: [47, 20], zoom: 4, minZoom: 2, maxZoom: 8, zoomControl: true, attributionControl: false, zoomSnap: 0.25, maxBounds: [[-60, -180], [85, 180]], maxBoundsViscosity: 1.0 });
+            L.geoJSON(WORLD_GEOJSON, { style: function (f) {
+              var n = f.properties.name, fill = '#DDE3E2';
+              if (n === 'Turkey') fill = '#385CC6';
+              if (n === 'Germany') fill = '#FB8447';
+              return { fillColor: fill, fillOpacity: 1, color: '#334155', weight: 0.6 };
+            } }).addTo(map);
+            var ist = [41.0082, 28.9784], ber = [52.52, 13.405];
+            var midLat = (ist[0] + ber[0]) / 2 + (ber[1] - ist[1]) * 0.18;
+            var midLng = (ist[1] + ber[1]) / 2 - (ber[0] - ist[0]) * 0.18;
+            var pts = [], i, t;
+            for (i = 0; i <= 50; i++) { t = i / 50;
+              pts.push([(1-t)*(1-t)*ist[0] + 2*(1-t)*t*midLat + t*t*ber[0], (1-t)*(1-t)*ist[1] + 2*(1-t)*t*midLng + t*t*ber[1]]); }
+            L.polyline(pts, { color: '#1E293B', weight: 2.5, dashArray: '6, 6' }).addTo(map);
+            function city(c, name, color, dir, off) {
+              L.circleMarker(c, { radius: 6, fillColor: color, color: '#FFFFFF', weight: 2.5, fillOpacity: 1 }).addTo(map)
+                .bindTooltip(name, { permanent: true, direction: dir, offset: off, className: 'city-label' });
+            }
+            city(ber, 'Berlin', '#FB8447', 'top', [0, -8]);
+            city(ist, 'İstanbul', '#385CC6', 'bottom', [0, 8]);
+            function fit() { map.invalidateSize(); map.fitBounds([ist, ber], { padding: [50, 50], maxZoom: 5, animate: false }); }
+            fit(); window.addEventListener('load', fit); setTimeout(fit, 300);
+            if (window.ResizeObserver) { new ResizeObserver(fit).observe(document.getElementById('dash-map')); }
+          })();
+          </script>
+        </div>
+      </section>
+
+      <div class="right-col">
+        <section class="card card-detail">
+          <h2 class="card-title">Shipment Detail</h2>
+          <div class="detail-box">
+            <div class="route-hero">
+              <svg width="64" height="48" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
+                <path d="M15 18H9"/>
+                <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
+                <circle cx="17" cy="18" r="2"/>
+                <circle cx="7" cy="18" r="2"/>
+              </svg>
+              <div class="route-text">İstanbul → Berlin</div>
+            </div>
+            <div>
+              <div class="detail-row">
+                <span class="detail-key">Assigned Vehicle:</span>
+                <span class="detail-val">TR-34-LOG</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-key">Cargo:</span>
+                <span class="detail-val">500x Electronics</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-key">Est. Arrival:</span>
+                <span class="detail-val">02 Dec 2026</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-key">Status:</span>
+                <span class="detail-val">In Transit</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <a class="activity-btn" href="#logs" onclick="alert('Activity Logs paneli açılıyor...'); return false;">
+          <div class="activity-left">
+            <div class="activity-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><polyline points="7 9 10 12 7 15"/><line x1="12" y1="15" x2="17" y2="15"/></svg>
+            </div>
+            <span>Activity Logs</span>
+          </div>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <section class="card card-products">
+      <div class="products-header">
+        <h2 class="card-title">Product List</h2>
+        <div class="toolbar">
+          <div class="search-input">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Search</span>
+          </div>
+          <div class="filter-pill"><span>Category</span><span>⌄</span></div>
+          <div class="filter-pill"><span>Supplier</span><span>⌄</span></div>
+          <div class="filter-pill"><span>Storage</span><span>⌄</span></div>
+          <div class="icon-pill" title="Filter">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          </div>
+          <div class="icon-pill" title="Export">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+          <div class="icon-pill">0</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th><span class="chk"></span>Product</th>
+            <th>Warehouse</th>
+            <th>Unit Cost</th>
+            <th>Stock Quantity</th>
+            <th>Total Value</th>
+            <th style="text-align: center;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="chk"></span>360 Camera</td>
+            <td>Junt</td>
+            <td>$570.00</td>
+            <td>12</td>
+            <td>$6,840.00</td>
+            <td style="text-align: center;"><span class="action-dots">...</span></td>
+          </tr>
+          <tr>
+            <td><span class="chk"></span>Close-up VR</td>
+            <td>Theta</td>
+            <td>$375.00</td>
+            <td>16</td>
+            <td>$6,000.00</td>
+            <td style="text-align: center;"><span class="action-dots">...</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vehicles and Fleet</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+body{margin:0}
+.nav a:hover{background:#DCE5F0}
+button{font-family:inherit}
+article > div:nth-child(3) { display: none !important; }
+</style>
+
+<style>html,body{margin:0;width:1440px}</style>
+<script src="lib/add-modal.js"></script>
+</head>
+<body>
+
+<div style="box-sizing: border-box; display: flex; flex-wrap: nowrap; background: #EEF2F8; color: #111827; font-family: Inter, system-ui, sans-serif; width: 1440px; min-height: 820px">
+<nav aria-label="Main menu" class="nav" style="flex: none; width: 76px; box-sizing: border-box; padding: 28px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<a aria-label="Dashboard" href="Dashboard.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect></svg></a>
+<a aria-label="Warehouses" href="Warehouses.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></a>
+<a aria-label="Logistics and map" href="Logistics.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg></a>
+<a aria-label="Products" href="Products.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg></a>
+<a aria-current="page" aria-label="Vehicles and fleet" href="Vehicles.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #1D2A41; color: #FFFFFF; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg></a>
+<a aria-label="Finance and wealth" href="Finance.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path><path d="M10 9H8"></path></svg></a>
+<a aria-label="Settings" href="Settings.html" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #111827; text-decoration: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></a>
+</nav>
+<main style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 28px 36px 36px 12px; display: flex; flex-direction: column; gap: 20px">
+<header style="display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 16px">
+<div>
+<h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">Vehicles &amp; Fleet</h1>
+<p style="margin: 4px 0 0; font-size: 14px; color: #5A6478">6 vehicles · 3 available · 3 on shipment</p>
+</div>
+<div style="display: flex; flex-wrap: nowrap; align-items: center; gap: 12px">
+<button style="height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: #1D2A41; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px" type="button" onclick="openAddModal('vehicle')"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" viewbox="0 0 24 24" width="16"><path d="M12 5v14M5 12h14"></path></svg>Buy Vehicle</button>
+<div style="height: 44px; padding: 0 16px; border-radius: 12px; background: #DCE5F0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>Wealth: $1,450,000</div>
+</div>
+</header>
+<div aria-label="Vehicle type filter" role="group" style="display: flex; flex-wrap: nowrap; gap: 8px">
+<button aria-pressed="true" style="height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: #1D2A41; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer" type="button">All · 6</button>
+<button aria-pressed="false" style="height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: #DCE5F0; color: #1D2A41; font-size: 14px; font-weight: 500; cursor: pointer" type="button">Trucks · 3</button>
+<button aria-pressed="false" style="height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: #DCE5F0; color: #1D2A41; font-size: 14px; font-weight: 500; cursor: pointer" type="button">Ships · 2</button>
+<button aria-pressed="false" style="height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: #DCE5F0; color: #1D2A41; font-size: 14px; font-weight: 500; cursor: pointer" type="button">Planes · 1</button>
+</div>
+<section aria-label="Fleet" style="display: flex; gap: 16px; flex-direction: column">
+
+<div style="display: flex; align-items: stretch; gap: 16px">
+<article style="background: #FFFFFF; border: 1px solid #E4EAF3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 18px; flex: 1 1 0; min-width: 0">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #CFEDEC; color: #1D2A41; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg></div>
+<div style="flex: 1; min-width: 0"><h2 style="margin: 0; font-size: 18px; font-weight: 600">TR-34-LOG</h2><p style="margin: 2px 0 0; font-size: 13px; color: #5A6478">Truck · TR-34-LOG</p></div>
+<span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #1D2A41; color: #FFFFFF">On shipment</span>
+</div>
+<div style="display: flex; gap: 14px; font-size: 14px; flex-direction: column">
+<div style="display: flex; align-items: stretch; gap: 20px"><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"><span style="font-size: 12px; color: #5A6478">Capacity</span><strong style="font-weight: 600">24 t</strong></div><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"><span style="font-size: 12px; color: #5A6478">Current location</span><strong style="font-weight: 600">İstanbul, Türkiye</strong></div></div>
+<div style="display: flex; align-items: stretch; gap: 20px"><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"></div><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"><span style="font-size: 12px; color: #5A6478">Assignment</span><strong style="font-weight: 600">SH-1042 · İstanbul → Berlin</strong></div></div>
+</div>
+</article>
+
+<article style="background: #FFFFFF; border: 1px solid #E4EAF3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 18px; flex: 1 1 0; min-width: 0">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #CFEDEC; color: #1D2A41; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg></div>
+<div style="flex: 1; min-width: 0"><h2 style="margin: 0; font-size: 18px; font-weight: 600">DE-B-4471</h2><p style="margin: 2px 0 0; font-size: 13px; color: #5A6478">Truck · DE-B-4471</p></div>
+<span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #DCE5F0; color: #1D2A41">Available</span>
+</div>
+<div style="display: flex; gap: 14px; font-size: 14px; flex-direction: column">
+<div style="display: flex; align-items: stretch; gap: 20px"><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"><span style="font-size: 12px; color: #5A6478">Capacity</span><strong style="font-weight: 600">26 t</strong></div><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"><span style="font-size: 12px; color: #5A6478">Current location</span><strong style="font-weight: 600">Berlin, Germany</strong></div></div>
+<div style="display: flex; align-items: stretch; gap: 20px"><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"></div><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"><span style="font-size: 12px; color: #5A6478">Assignment</span><strong style="font-weight: 600">Ready for assignment</strong></div></div>
+</div>
+</article>
+
+<article style="background: #FFFFFF; border: 1px solid #E4EAF3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 18px; flex: 1 1 0; min-width: 0">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #CFEDEC; color: #1D2A41; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg></div>
+<div style="flex: 1; min-width: 0"><h2 style="margin: 0; font-size: 18px; font-weight: 600">PL-W-2290</h2><p style="margin: 2px 0 0; font-size: 13px; color: #5A6478">Truck · PL-W-2290</p></div>
+<span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #1D2A41; color: #FFFFFF">On shipment</span>
+</div>
+<div style="display: flex; gap: 14px; font-size: 14px; flex-direction: column">
+<div style="display: flex; align-items: stretch; gap: 20px"><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"><span style="font-size: 12px; color: #5A6478">Capacity</span><strong style="font-weight: 600">24 t</strong></div><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"><span style="font-size: 12px; color: #5A6478">Current location</span><strong style="font-weight: 600">Warsaw, Poland</strong></div></div>
+<div style="display: flex; align-items: stretch; gap: 20px"><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"></div><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"><span style="font-size: 12px; color: #5A6478">Assignment</span><strong style="font-weight: 600">SH-1043 · Warsaw → Rome</strong></div></div>
+</div>
+</article>
+</div>
+
+<div style="display: flex; align-items: stretch; gap: 16px">
+<article style="background: #FFFFFF; border: 1px solid #E4EAF3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 18px; flex: 1 1 0; min-width: 0">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #CFEDEC; color: #1D2A41; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"></path><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"></path><path d="M12 10v4"></path><path d="M12 2v3"></path></svg></div>
+<div style="flex: 1; min-width: 0"><h2 style="margin: 0; font-size: 18px; font-weight: 600">MS Bosphorus</h2><p style="margin: 2px 0 0; font-size: 13px; color: #5A6478">Cargo ship · SH-BOS-01</p></div>
+<span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #1D2A41; color: #FFFFFF">On shipment</span>
+</div>
+<div style="display: flex; gap: 14px; font-size: 14px; flex-direction: column">
+<div style="display: flex; align-items: stretch; gap: 20px"><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"><span style="font-size: 12px; color: #5A6478">Capacity</span><strong style="font-weight: 600">9,500 t</strong></div><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"><span style="font-size: 12px; color: #5A6478">Current location</span><strong style="font-weight: 600">At sea · Aegean</strong></div></div>
+<div style="display: flex; align-items: stretch; gap: 20px"><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"></div><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"><span style="font-size: 12px; color: #5A6478">Assignment</span><strong style="font-weight: 600">SH-1044 · İstanbul → Rotterdam</strong></div></div>
+</div>
+</article>
+
+<article style="background: #FFFFFF; border: 1px solid #E4EAF3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 18px; flex: 1 1 0; min-width: 0">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #CFEDEC; color: #1D2A41; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"></path><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"></path><path d="M12 10v4"></path><path d="M12 2v3"></path></svg></div>
+<div style="flex: 1; min-width: 0"><h2 style="margin: 0; font-size: 18px; font-weight: 600">MS Aegean</h2><p style="margin: 2px 0 0; font-size: 13px; color: #5A6478">Cargo ship · SH-AEG-02</p></div>
+<span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #DCE5F0; color: #1D2A41">Available</span>
+</div>
+<div style="display: flex; gap: 14px; font-size: 14px; flex-direction: column">
+<div style="display: flex; align-items: stretch; gap: 20px"><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"><span style="font-size: 12px; color: #5A6478">Capacity</span><strong style="font-weight: 600">7,200 t</strong></div><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"><span style="font-size: 12px; color: #5A6478">Current location</span><strong style="font-weight: 600">Piraeus, Greece</strong></div></div>
+<div style="display: flex; align-items: stretch; gap: 20px"><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"></div><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"><span style="font-size: 12px; color: #5A6478">Assignment</span><strong style="font-weight: 600">Ready for assignment</strong></div></div>
+</div>
+</article>
+
+<article style="background: #FFFFFF; border: 1px solid #E4EAF3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 18px; flex: 1 1 0; min-width: 0">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #CFEDEC; color: #1D2A41; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="22"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg></div>
+<div style="flex: 1; min-width: 0"><h2 style="margin: 0; font-size: 18px; font-weight: 600">TK-CRG-102</h2><p style="margin: 2px 0 0; font-size: 13px; color: #5A6478">Cargo plane · TK-CRG-102</p></div>
+<span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #DCE5F0; color: #1D2A41">Available</span>
+</div>
+<div style="display: flex; gap: 14px; font-size: 14px; flex-direction: column">
+<div style="display: flex; align-items: stretch; gap: 20px"><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"><span style="font-size: 12px; color: #5A6478">Capacity</span><strong style="font-weight: 600">45 t</strong></div><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"><span style="font-size: 12px; color: #5A6478">Current location</span><strong style="font-weight: 600">İstanbul Airport</strong></div></div>
+<div style="display: flex; align-items: stretch; gap: 20px"><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"></div><div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0"><span style="font-size: 12px; color: #5A6478">Assignment</span><strong style="font-weight: 600">Ready for assignment</strong></div></div>
+</div>
+</article>
+</div>
+
+</section>
+</main>
+</div>
+
+</body>
+</html>
